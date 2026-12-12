@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IMMOYA, votre agence immobilière : locations et ventes de biens, vidéos de présentation et contact direct sur WhatsApp.">
+  <title>IMMOYA | Accueil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="IMMOYA, retour à l'accueil">
+      <span class="logo-text">IMMOYA</span>
+    </a>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+
+    <nav class="main-nav" id="menu-principal" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html" class="active" aria-current="page">Accueil</a></li>
+        <li><a href="locations.html">Locations</a></li>
+        <li><a href="ventes.html">Ventes</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== PRÉSENTATION ===== -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-kicker">Immobilier au Bénin</p>
+        <h1>Trouvez le logement qui vous ressemble</h1>
+        <p class="hero-text">
+          IMMOYA vous accompagne dans la location et l'achat de maisons, villas, appartements et terrains.
+          Découvrez nos annonces, visionnez les visites en vidéo et contactez-nous en un clic.
+        </p>
+
+        <div class="hero-actions">
+          <a href="locations.html" class="btn btn-primary">Voir les locations</a>
+          <a href="ventes.html" class="btn btn-secondary">Voir les ventes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRÉSENTATION DE L'AGENCE ===== -->
+    <section class="section intro">
+      <h2>Une agence proche de vos projets</h2>
+      <p>
+        Que vous cherchiez à louer un premier logement, à acheter votre maison ou à investir,
+        IMMOYA met à votre disposition des annonces claires, des informations détaillées
+        et une équipe disponible pour répondre à vos questions.
+      </p>
+    </section>
+
+    <!-- ===== ACCÈS AUX ANNONCES ===== -->
+    <section class="section access">
+      <h2>Explorer nos annonces</h2>
+
+      <div class="access-grid">
+        <a href="locations.html" class="access-card">
+          <span class="access-tag">Location</span>
+          <h3>Biens à louer</h3>
+          <p>Maisons, appartements, chambres-salons et villas disponibles à la location.</p>
+          <span class="access-link">Découvrir →</span>
+        </a>
+
+        <a href="ventes.html" class="access-card">
+          <span class="access-tag">Vente</span>
+          <h3>Biens à vendre</h3>
+          <p>Maisons, villas, appartements, immeubles et parcelles à acquérir.</p>
+          <span class="access-link">Découvrir →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== SÉLECTION MISE EN AVANT ===== -->
+    <section class="section featured">
+      <h2>Biens récents ou mis en avant</h2>
+
+      <!-- Les cartes seront générées par js/main.js à partir de js/biens.js -->
+      <div class="featured-grid" id="biens-mis-en-avant" aria-live="polite"></div>
+
+      <p class="section-footer">
+        <a href="locations.html" class="btn btn-outline">Toutes les locations</a>
+        <a href="ventes.html" class="btn btn-outline">Toutes les ventes</a>
+      </p>
+    </section>
+
+    <!-- ===== AVANTAGES ===== -->
+    <section class="section advantages">
+      <h2>Pourquoi choisir IMMOYA ?</h2>
+
+      <ul class="advantages-list">
+        <li class="advantage">
+          <h3>Annonces claires</h3>
+          <p>Prix, localisation et caractéristiques affichés dès la première lecture.</p>
+        </li>
+        <li class="advantage">
+          <h3>Visites en vidéo</h3>
+          <p>Découvrez les biens avant de vous déplacer.</p>
+        </li>
+        <li class="advantage">
+          <h3>Contact direct</h3>
+          <p>Échangez avec l'agence sur WhatsApp, simplement et rapidement.</p>
+        </li>
+        <li class="advantage">
+          <h3>Accompagnement</h3>
+          <p>Une équipe à l'écoute de votre budget et de vos besoins.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== CONTACT WHATSAPP ===== -->
+    <section class="section cta">
+      <h2>Une question sur un bien ?</h2>
+      <p>Écrivez-nous directement sur WhatsApp, nous vous répondons rapidement.</p>
+      <!-- Le numéro sera centralisé dans js/biens.js ou js/main.js lors de l'intégration -->
+      <a href="https://wa.me/229XXXXXXXX" class="btn btn-whatsapp" target="_blank" rel="noopener">
+        Discuter sur WhatsApp
+      </a>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="site-footer">
+    <div class="footer-col">
+      <p class="footer-logo">IMMOYA</p>
+      <p>Location et vente de biens immobiliers.</p>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-title">Liens utiles</p>
+      <ul>
+        <li><a href="locations.html">Locations</a></li>
+        <li><a href="ventes.html">Ventes</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-title">Contact</p>
+      <p>Téléphone : +229 01 42 08 55 10</p>
+      <p>WhatsApp : <a href="https://wa.me/2290142085510" target="_blank" rel="noopener">Écrire à l'agence</a></p>
+    </div>
+
+    <p class="footer-copy">© IMMOYA. Tous droits réservés.</p>
+  </footer>
+
+  <script src="biens.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
+
