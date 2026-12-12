@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez les biens immobiliers à louer avec IMMOYA : maisons, villas, appartements et chambres-salons au Bénin.">
+  <title>IMMOYA | Locations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="IMMOYA, retour à l'accueil">
+      <span class="logo-text">IMMOYA</span>
+    </a>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+
+    <nav class="main-nav" id="menu-principal" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="locations.html" class="active" aria-current="page">Locations</a></li>
+        <li><a href="ventes.html">Ventes</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== TITRE DE PAGE ===== -->
+    <section class="page-title">
+      <p class="hero-kicker">Location</p>
+      <h1>Biens à louer</h1>
+      <p>Retrouvez nos 10 logements disponibles à la location.</p>
+    </section>
+
+    <!-- ===== RECHERCHE ET FILTRES ===== -->
+    <section class="section search-section" aria-labelledby="titre-recherche">
+      <h2 id="titre-recherche">Rechercher un bien</h2>
+
+      <form class="search-form" id="form-recherche" role="search">
+
+        <!-- 5.1 Recherche par nom, type, localisation ou référence -->
+        <div class="field field-full">
+          <label for="recherche-texte">Mot-clé</label>
+          <input type="search" id="recherche-texte" name="recherche"
+                 placeholder="Nom, type, localisation ou référence (ex. LOC-001)">
+        </div>
+
+        <!-- 5.2 Filtres combinables -->
+        <div class="field">
+          <label for="filtre-type">Type de bien</label>
+          <select id="filtre-type" name="type">
+            <option value="">Tous les types</option>
+            <option value="Maison">Maison</option>
+            <option value="Villa">Villa</option>
+            <option value="Appartement">Appartement</option>
+            <option value="Chambre-salon">Chambre-salon</option>
+            <option value="Entrée couchée">Entrée couchée</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filtre-localisation">Localisation</label>
+          <select id="filtre-localisation" name="localisation">
+            <option value="">Toutes les villes</option>
+            <!-- Options remplies depuis js/biens.js -->
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filtre-prix-min">Prix minimum (F)</label>
+          <input type="number" id="filtre-prix-min" name="prixMin" min="0" step="5000" placeholder="0">
+        </div>
+
+        <div class="field">
+          <label for="filtre-prix-max">Prix maximum (F)</label>
+          <input type="number" id="filtre-prix-max" name="prixMax" min="0" step="5000" placeholder="Sans limite">
+        </div>
+
+        <div class="field">
+          <label for="filtre-chambres">Nombre de chambres</label>
+          <select id="filtre-chambres" name="chambres">
+            <option value="">Indifférent</option>
+            <option value="1">1 chambre ou plus</option>
+            <option value="2">2 chambres ou plus</option>
+            <option value="3">3 chambres ou plus</option>
+            <option value="4">4 chambres ou plus</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="reset" class="btn btn-outline" id="btn-reinitialiser">Réinitialiser les filtres</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== RÉSULTATS ===== -->
+    <section class="section results" aria-labelledby="titre-resultats">
+      <h2 id="titre-resultats" class="visually-hidden">Résultats</h2>
+
+      <p class="results-count" id="compteur-resultats" aria-live="polite"></p>
+
+      <!-- Message affiché si aucun bien ne correspond (5.3) -->
+      <p class="no-results" id="aucun-resultat" hidden>
+        Aucun bien ne correspond à votre recherche. Essayez d'élargir vos critères.
+      </p>
+
+      <!-- Les cartes sont générées par js/main.js à partir de js/biens.js -->
+      <div class="cards-grid" id="liste-locations"></div>
+    </section>
+
+    <!-- ===== MODÈLE DE CARTE (utilisé par js/main.js) ===== -->
+    <template id="modele-carte-bien">
+      <article class="bien-card" data-ref="">
+        <div class="bien-photo">
+          <img src="" alt="" loading="lazy">
+          <span class="badge-statut badge-disponible">Disponible</span>
+        </div>
+
+        <div class="bien-corps">
+          <p class="bien-type"></p>
+          <h3 class="bien-nom"></h3>
+          <p class="bien-prix"></p>
+          <p class="bien-localisation"></p>
+          <p class="bien-description"></p>
+
+          <ul class="bien-caracteristiques">
+            <li class="carac-chambres"></li>
+            <li class="carac-salons"></li>
+            <li class="carac-douches"></li>
+          </ul>
+
+          <div class="bien-actions">
+            <a href="bien.html" class="btn btn-outline bien-voir">Voir</a>
+            <a href="#" class="btn btn-whatsapp bien-discussion" target="_blank" rel="noopener">Discussion</a>
+          </div>
+        </div>
+      </article>
+    </template>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="site-footer">
+    <div class="footer-col">
+      <p class="footer-logo">IMMOYA</p>
+      <p>Location et vente de biens immobiliers.</p>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-title">Liens utiles</p>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="ventes.html">Ventes</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-title">Contact</p>
+      <p>Téléphone : +229 01 42 08 55 10</p>
+      <p>WhatsApp : <a href="https://wa.me/2290142085510" target="_blank" rel="noopener">Écrire à l'agence</a></p>
+    </div>
+
+    <p class="footer-copy">© IMMOYA. Tous droits réservés.</p>
+  </footer>
+
+  <script src="biens.js"></script>
+  <script src="main.js"></script>
+  <script src="recherche.js"></script>
+</body>
+</html>
